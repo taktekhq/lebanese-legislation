@@ -4165,9 +4165,10 @@
 369249	ruling/72461	law/244565/art/145	cites	centre	linked	ruling	72461	\N	244565	145	\N	\N	the Centre's link	\N	\N
 369250	ruling/72461	law/244611/art/454	cites	centre	linked	ruling	72461	\N	244611	454	\N	\N	the Centre's link	\N	\N
 369251	ruling/72461	law/244611/art/459	cites	centre	linked	ruling	72461	\N	244611	459	\N	\N	the Centre's link	\N	\N
-369301	law/182618/art/28	law/182618/art/27	cites	model	linked	legislation	182618	28	182618	27	lb/decision/1935-01-30/16/art/27	\N	number and date	المادة 27 من القرار عدد 16 -ل.ر الصادر في 30 كانون الثاني سنة 1935	claude:sonnet
-369310	law/182618/art/28	law/182618/art/27	cites	model	linked	legislation	182618	28	182618	27	lb/decision/1935-01-30/16/art/27	\N	number and date	في المادة نفسها	claude:sonnet
+369301	law/182618/art/28	law/182618/art/27	cites	model	linked	legislation	182618	28	182618	27	lb/decision/1935-01-30/16/art/27	\N	number and date	المادة 27 من القرار عدد 16- ل.ر الصادر في 30 كانون الثاني سنة 1935	claude:sonnet
+369310	law/182618/art/28	law/182618/art/27	cites	model	linked	legislation	182618	28	182618	27	lb/decision/1935-01-30/16/art/27	\N	number and date	المنصوص عليها في المادة نفسها	claude:sonnet
 369311	law/182618/art/28	law/182618/art/4	cites	model	linked	legislation	182618	28	182618	4	lb/decision/1935-01-30/16/art/4	الفقرة 3	number and date	المادة 4 الفقرة 3 من دفتر الشروط الملحق بالقرار رقم 16 ل.ر الصادر في 30 كانون الثاني 1935	claude:sonnet
-369312	law/201023/art/1	law/258033/art/50	amend	model	linked	legislation	201023	1	258033	50	lb/decree/1989-09-15/377/art/50	الفصل الثاني	number and date	المرسوم رقم 377 تاريخ 15/9/1989 - المادة 50 منه	claude:sonnet
-369313	law/329374/art/1	law/244369	amend	model	linked	legislation	329374	1	244369	\N	lb/law/1994-08-01/367	\N	number and date	يعدّل قانون مزاولة مهنة الصيدلة (رقم 367 تاريخ 1/8/1994)	claude:sonnet
-369314	law/329374/art/1	law/244369	insert	model	linked	legislation	329374	1	244369	\N	lb/law/1994-08-01/367	الباب الأول	number and date	بإضافة فصل جديد الى الباب الأول منه	claude:sonnet
+369315	law/182618/art/28	law/182618	cites	model	linked	legislation	182618	28	182618	\N	lb/decision/1935-01-30/16	الباب الثاني	number and date	للباب الثاني من القرار رقم 16 ل.ر الصادر في 30 كانون الثاني سنة 1935	claude:sonnet
+369316	law/201023/art/1	law/258033/art/50	amend	model	linked	legislation	201023	1	258033	50	lb/decree/1989-09-15/377/art/50	\N	number and date	المادة 50 منه	claude:sonnet
+369317	law/329374/art/1	law/329374	cites	model	linked	legislation	329374	1	329374	\N	lb/law/self/اقتراح-القانون-المتعلق-بالصيدله-السريريه	\N	this text	اقتراح القانون الـمتعلق بالصيدلة السريرية	claude:sonnet
+369318	law/329374/art/1	law/329374	cites	model	linked	legislation	329374	1	329374	\N	lb/law/self	\N	this text	بهذا القانون	claude:sonnet
