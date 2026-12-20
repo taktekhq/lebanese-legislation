@@ -168,6 +168,11 @@ jobs:
           [ "$failed" -eq 0 ]
       - name: Check
         run: .github/scripts/data-check.sh "$RUNNER_TEMP/parquet" "$RUNNER_TEMP/hf/data" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: List checksums for the publish job
+        # download-artifact can pass with a file cut short (vectors, 19 Dec 2026).
+        run: |
+          cd "$RUNNER_TEMP/parquet"
+          sha256sum *.parquet > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: parquet
@@ -208,6 +213,12 @@ jobs:
         with:
           name: parquet
           path: ${{ runner.temp }}/out/data
+      - name: Check the tables arrived whole
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          cd "$RUNNER_TEMP/out/data"
+          sha256sum --strict --quiet -c SHA256SUMS
+          rm SHA256SUMS
       - name: Wait for this commit's vectors
         # One Hugging Face commit per publish: every commit restarts the dataset
         # viewer for about 33 minutes. A data push also runs vectors.yml, whose
@@ -245,9 +256,12 @@ jobs:
           path: ${{ runner.temp }}/out/vectors
           run-id: ${{ steps.vectors.outputs.run }}
           github-token: ${{ github.token }}
-      - name: Leave the vectors sync baseline out
+      - name: Check the vectors arrived whole, leave the sync baseline out
         if: steps.vectors.outputs.run != ''
-        run: rm -f "$RUNNER_TEMP/out/vectors/archive-manifest.tsv"
+        run: |
+          cd "$RUNNER_TEMP/out/vectors"
+          sha256sum --strict -c SHA256SUMS
+          rm -f archive-manifest.tsv SHA256SUMS
       - name: Upload to Hugging Face
         if: steps.token.outputs.ok == 'true'
         run: |

@@ -134,6 +134,12 @@ jobs:
             COPY (SELECT p.* FROM available p JOIN current c ON c.id=p.id AND c.hash=p.hash)
               TO '/work/out/vectors/vectors.parquet' (FORMAT parquet, COMPRESSION zstd);
             COPY (SELECT id,hash FROM published) TO '/work/out/vectors/archive-manifest.tsv' (FORMAT CSV, DELIMITER '\t', HEADER false, QUOTE '');"
+      - name: List checksums for the jobs that download this
+        # download-artifact can pass with a file cut short. On 19 Dec 2026 the
+        # publish job got 1.77 of 2.85 GB and uploaded it over the good file.
+        run: |
+          cd "$RUNNER_TEMP/out/vectors"
+          sha256sum vectors.parquet archive-manifest.tsv | tee SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: vectors-parquet
@@ -161,8 +167,10 @@ jobs:
         with:
           name: vectors-parquet
           path: ${{ runner.temp }}/out/vectors
-      - name: Remove sync baseline from publication
-        run: rm -f "$RUNNER_TEMP/out/vectors/archive-manifest.tsv"
+      - name: Check the download is whole
+        run: cd "$RUNNER_TEMP/out/vectors" && sha256sum --strict -c SHA256SUMS
+      - name: Remove sync baseline and checksums from publication
+        run: rm -f "$RUNNER_TEMP/out/vectors/archive-manifest.tsv" "$RUNNER_TEMP/out/vectors/SHA256SUMS"
       - name: Let a data publish of this commit carry the vectors
         if: github.event_name == 'push'
         env:
@@ -202,6 +210,8 @@ jobs:
         with:
           name: vectors-parquet
           path: ${{ runner.temp }}/out/vectors
+      - name: Check the download is whole
+        run: cd "$RUNNER_TEMP/out/vectors" && sha256sum --strict -c SHA256SUMS
       - name: Download previous manifest
         run: |
           if ! aws s3 cp s3://lebleg-site/_build/vectors-manifest.tsv "$RUNNER_TEMP/previous.tsv" \
