@@ -142,7 +142,10 @@ jobs:
           docker run -d --name pg -e POSTGRES_PASSWORD=ci -e POSTGRES_DB=lebleg -p 127.0.0.1:5432:5432 \
             --shm-size=1g postgres:18.6 -c fsync=off -c synchronous_commit=off -c full_page_writes=off \
             -c max_wal_size=8GB -c maintenance_work_mem=1GB
-          for i in $(seq 60); do docker exec pg pg_isready -U postgres -d lebleg -q && break; sleep 1; done
+          # Over TCP: the image's first start runs a setup server on the Unix socket
+          # only, and a check there passes before the real server takes connections
+          # (12 Dec 2026: the load began 1.3 s after docker run and was cut off).
+          for i in $(seq 60); do docker exec pg pg_isready -h 127.0.0.1 -U postgres -d lebleg -q && break; sleep 1; done
           psql --version
       - name: Load the database
         run: time data/load.sh "$DATABASE_URL"
