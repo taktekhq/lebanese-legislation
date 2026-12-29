@@ -138,6 +138,10 @@ class ArchiveTest(unittest.TestCase):
         archived = docs(self.store)
         newer = docs(refilled)[6]
 
+        store = Store(refilled)  # the site moved to https since the archive was written
+        store.db.execute("UPDATE doc SET url=replace(url, 'https:', 'http:')")
+        store.commit()
+        store.db.close()
         self.assertEqual(run(refilled, "export", "--out", str(self.archive))[0], 3)
         self.assertEqual(run(refilled, "import", "--from", str(self.archive))[0], 0)
         got = docs(refilled)
@@ -152,6 +156,9 @@ class ArchiveTest(unittest.TestCase):
         changed = {k for k in self.before if after.get(k) != self.before[k]}
         self.assertEqual(changed, {"law.tsv", "law/0000/6.html"})
         self.assertEqual(set(after) - set(self.before), {"law/0000/50.html"})
+        rows = lambda t: {l.split("\t")[0]: l for l in t["law.tsv"].decode().splitlines()}
+        was, now = rows(self.before), rows(after)
+        self.assertEqual({k for k in was if now[k] != was[k]}, {"6"})  # only its row moved
 
     def test_import_says_when_the_archive_checkout_is_incomplete(self):
         (self.archive / "law" / "0000" / "9.html").unlink()

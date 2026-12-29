@@ -722,11 +722,14 @@ def cmd_import(args):
                      first_seen, changed, changed))
                 n["restored"] += 1
             elif cur[0] == 1 and cur[1] == content_sha:
+                # the archive's row as it stands (its url too: a page first seen
+                # over http keeps that url), or the index would churn
                 db.execute(
-                    "UPDATE doc SET blob_sha=?, raw_bytes=?, first_seen=MIN(first_seen, ?),"
+                    "UPDATE doc SET url=?, blob_sha=?, raw_bytes=?,"
+                    " first_seen=MIN(first_seen, ?),"
                     " last_changed=MIN(COALESCE(last_changed, ?), ?)"
                     " WHERE type=? AND doc_id=?",
-                    (blob_sha, len(raw), first_seen, changed, changed, typ, doc_id))
+                    (url, blob_sha, len(raw), first_seen, changed, changed, typ, doc_id))
                 n["same"] += 1
             elif cur[0] == 1 and (cur[2] or "") >= changed:
                 # fetched after the archive was written: the store's stays current
