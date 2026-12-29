@@ -73,10 +73,34 @@ func (b *builder) legislation() error {
 			if err := b.ensure("legislation_kind", "kind", d.law.Kind, b.kinds); err != nil {
 				return err
 			}
+			if key, ok := shellKey(d); ok && b.shells[key].text == nil {
+				b.shells[key] = d // loaded by scans(), unless a scan of the text stands in for it
+				continue
+			}
 			b.addLaw(r, d)
 		}
 		return b.flush(r, "legislation", "legislation_section", "legislation_article")
 	})
+}
+
+// shellKey is a text's kind, number and year when the Centre published it as
+// a shell: it has articles, and not a word or a picture in any of them.
+// Decree 823/2025 (judicial appointments) came that way, 42 empty articles,
+// while the Gazette scan we had read held all of its wording. Such a text is
+// set aside until the scans step knows whether a scan of it loads
+// (scans.go): if one does, the scan stays; if none does, the Centre's text
+// loads as it is.
+func shellKey(d lawDoc) (string, bool) {
+	l := d.law
+	if l == nil || d.text == nil || len(d.text.Articles) == 0 || l.NumberInt == nil || l.IssuedOn == nil {
+		return "", false
+	}
+	for _, a := range d.text.Articles {
+		if strings.TrimSpace(a.TextAr) != "" || (a.TextFr != nil && strings.TrimSpace(*a.TextFr) != "") || len(a.Images) > 0 {
+			return "", false
+		}
+	}
+	return fmt.Sprintf("%s|%d|%d", l.Kind, *l.NumberInt, l.IssuedOn.Year()), true
 }
 
 func (b *builder) addLaw(r *rows, d lawDoc) {
