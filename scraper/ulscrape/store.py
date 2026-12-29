@@ -157,13 +157,15 @@ class Store:
             dest.parent.mkdir(parents=True, exist_ok=True)
             tmp = dest.with_suffix(".tmp")
             # mtime=0 keeps the gzip container byte-reproducible
-            with gzip.GzipFile(filename="", mode="wb", fileobj=open(tmp, "wb"),
-                               compresslevel=9, mtime=0) as fh:
+            with open(tmp, "wb") as out, gzip.GzipFile(
+                    filename="", mode="wb", fileobj=out, compresslevel=9, mtime=0) as fh:
                 fh.write(raw)
             os.replace(tmp, dest)
-            self.db.execute(
-                "INSERT OR IGNORE INTO blob VALUES (?,?,?,?,?)",
-                (blob_sha, rel, len(raw), dest.stat().st_size, utcnow()))
+        # Outside the branch: a run killed between writing the file and
+        # committing its row would otherwise leave a blob no query can find.
+        self.db.execute(
+            "INSERT OR IGNORE INTO blob VALUES (?,?,?,?,?)",
+            (blob_sha, rel, len(raw), dest.stat().st_size, utcnow()))
         return blob_sha
 
     def read_blob(self, blob_sha: str) -> bytes:
