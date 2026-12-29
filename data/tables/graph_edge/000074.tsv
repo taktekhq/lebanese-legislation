@@ -1,0 +1,98 @@
+370000	law/326996/art/3	law/236111	applies	model	linked	legislation	326996	3	236111	\N	lb/decision/2013-11-06/11597	\N	number and date	القرار الاساسي رقم 11597 تاريخ 6/11/2013	claude:sonnet
+370001	law/326996/art/4	law/189769	applies	model	linked	legislation	326996	4	189769	\N	lb/law/1967-01-16/2/67	\N	number and date	القانون رقم 2/67 تاريخ 16/1/1967	claude:sonnet
+370062	law/333606/art/8	law/244565	cites	model	linked	legislation	333606	8	244565	\N	lb/law/قانون-اصول-المحاكمات-المدنيه	الفصل الرابع	name	الفصل الرابع من قانون أصول الـمحاكمات الـمدنيّة	claude:sonnet
+370070	law/333606/art/9	law/244586/art/6	cites	model	linked	legislation	333606	9	244586	6	lb/law/قانون-التجاره-البريه/art/6	\N	name	الـمواد /6/ و/7/ و/8/ من قانون التجارة البرية	claude:sonnet
+370071	law/333606/art/9	law/244586/art/7	cites	model	linked	legislation	333606	9	244586	7	lb/law/قانون-التجاره-البريه/art/7	\N	name	الـمواد /6/ و/7/ و/8/ من قانون التجارة البرية	claude:sonnet
+370072	law/333606/art/9	law/244586/art/8	cites	model	linked	legislation	333606	9	244586	8	lb/law/قانون-التجاره-البريه/art/8	\N	name	الـمواد /6/ و/7/ و/8/ من قانون التجارة البرية	claude:sonnet
+370074	law/182618/art/28	law/182618/art/4	cites	model	linked	legislation	182618	28	182618	4	lb/decision/self/16/art/4	الفقرة 3	this text	المادة 4 الفقرة 3 من دفتر الشروط الملحق بالقرار رقم 16 ل.ر الصادر في 30 كانون الثاني 1935	claude:sonnet
+370075	law/282709/art/54	law/246404	cites	model	linked	legislation	282709	54	246404	\N	lb/law/2010-08-04/132	\N	number and year	وفقاً للقانون 132 تاريخ 4/8/2010	claude:sonnet
+370076	law/282709/art/55	law/246404	cites	model	linked	legislation	282709	55	246404	\N	lb/law/2010-08-04/132	\N	number and year	وفقاً للقانون 132 تاريخ 4/8/2010	claude:sonnet
+370077	law/282709/art/58	law/246318/art/55	cites	model	linked	legislation	282709	58	246318	55	lb/law/قانون-الاجراءات-الضريبيه/art/55	\N	name	المادة 55 من قانون الإجراءات الضريبية	claude:sonnet
+370078	law/282709/art/58	law/246318/art/107	cites	model	linked	legislation	282709	58	246318	107	lb/law/قانون-الاجراءات-الضريبيه/art/107	البند 1	name	البند (1) من المادة 107 من قانون الإجراءات الضريبية	claude:sonnet
+370079	law/282709/art/58	\N	cites	model	unresolved	legislation	282709	58	\N	\N	lb/law/قانون-الحد-من-التدخين	\N	name not found	قانون الحد من التدخين	claude:sonnet
+370080	law/282709/art/60	\N	derogates	model	unresolved	legislation	282709	60	\N	\N	lb/unknown	\N	names no text	خلافاً لأي نص آخر	claude:sonnet
+370081	law/284300/art/1	law/244887/art/306	cites	model	linked	legislation	284300	1	244887	306	lb/law/قانون-الجمارك/art/306	\N	name	المادتين 306 و316 من قانون الجمارك	claude:sonnet
+370082	law/284300/art/1	law/244887/art/316	cites	model	linked	legislation	284300	1	244887	316	lb/law/قانون-الجمارك/art/316	\N	name	المادتين 306 و316 من قانون الجمارك	claude:sonnet
+370083	law/285448/art/3 مكرر	law/174255/art/1	cites	model	linked	legislation	285448	3 مكرر	174255	1	lb/decision/1999-04-15/7274/art/1	الفقرتان (أ) و(ب) من البند 2 من المقطع أولا	number and date	القرار الاساسي رقم 7274 تاريخ 15/4/1999	claude:sonnet
+370084	law/285448/art/3 مكرر	law/288318	cites	model	linked	legislation	285448	3 مكرر	288318	\N	lb/decision/2021-06-08/13335	\N	number and date, the text is later than the citing one	القرار الاساسي رقم 13335 تاريخ 8/6/2021	claude:sonnet
+370085	law/285448/art/3 مكرر	law/285889/art/2	cites	model	linked	legislation	285448	3 مكرر	285889	2	lb/decision/2020-08-27/13262/art/2	\N	number and date, the text is later than the citing one	المادة الثانية من القرار الاساسي رقم 13262 تاريخ 27/8/2020	claude:sonnet
+370086	law/285889/art/3	law/174255/art/1	cites	model	linked	legislation	285889	3	174255	1	lb/decision/1999-04-15/7274/art/1	الفقرتان (ا) و(ب) من البند 2 من المقطع أولا	number and date	القرار الأساسي رقم 7274 تاريخ 15/4/1999	claude:sonnet
+370087	law/285889/art/5	law/244905/art/208	cites	model	linked	legislation	285889	5	244905	208	lb/law/قانون-النقد-والتسليف/art/208	\N	code name	المادة 208 من قانون النقد والتسليف	claude:sonnet
+370088	law/285889/art/5	law/244905	cites	model	linked	legislation	285889	5	244905	\N	lb/law/قانون-النقد-والتسليف	\N	code name	قانون النقد والتسليف	claude:sonnet
+370089	law/285889/art/5	law/241399/art/1	cites	model	linked	legislation	285889	5	241399	1	lb/law/2015-11-24/44/art/1	البند 9	number and date	القانون رقم 44 تاريخ 24/11/2015	claude:sonnet
+370090	law/285889/art/5	law/241399/art/1	cites	model	linked	legislation	285889	5	241399	1	lb/law/2015-11-24/44/art/1	البند 21	number and date	القانون رقم 44 تاريخ 24/11/2015	claude:sonnet
+370091	law/285889/art/6	law/244905/art/187	cites	model	linked	legislation	285889	6	244905	187	lb/law/قانون-النقد-والتسليف/art/187	الفقرة الاولى	code name	الفقرة الاولى من المادة 187 من قانون النقد والتسليف	claude:sonnet
+370092	law/285889/art/6	law/241399/art/7	cites	model	linked	legislation	285889	6	241399	7	lb/law/2015-11-24/44/art/7	الفقرة الاخيرة	number and date	الفقرة الاخيرة من المادة السابعة من القانون رقم 44 تاريخ 24/11/2015	claude:sonnet
+370093	law/285889/art/6	law/285889	cites	model	linked	legislation	285889	6	285889	\N	lb/decision/self	\N	this text	احكام هذا القرار	claude:sonnet
+370094	law/287038/art/2	law/270205	cites	model	linked	legislation	287038	2	270205	\N	lb/decree/2017-02-15/167	\N	number and year	الـمرسوم رقم 167 تاريخ 15/2/2017	claude:sonnet
+370095	law/287038/art/2	law/287038	cites	model	linked	legislation	287038	2	287038	\N	lb/decision/self	\N	this text	بهذا القرار	claude:sonnet
+370096	law/287038/art/3	\N	cites	model	unresolved	legislation	287038	3	\N	\N	lb/decision/2020-01-13/18/1	\N	several texts with that number	بالقرار رقم 18/1 تاريخ 13/1/2020	claude:sonnet
+370097	law/287038/art/5	law/246318/art/110	cites	model	linked	legislation	287038	5	246318	110	lb/law/قانون-الاجراءات-الضريبيه/art/110	\N	name	الـمادة 110 من قانون الإجراءات الضريبية	claude:sonnet
+370098	law/288318/art/2	law/288318/art/4	cites	model	linked	legislation	288318	2	288318	4	lb/decision/self/art/4	أولا	this text	المقطع «أولا» من المادة الرابعة ادناه	claude:sonnet
+370099	law/288318/art/2	law/288318/art/2	derogates	model	linked	legislation	288318	2	288318	2	lb/decision/self/art/2	أولا	this text	استثناء على احكام الـمقطع «أولاً» من هذه الـمادة	claude:sonnet
+370100	law/288318/art/2 مكرر	law/288318/art/2	derogates	model	linked	legislation	288318	2 مكرر	288318	2	lb/decision/self/art/2	أولا	this text	خلافا لـما ورد في مطلع الـمقطع «أولا» من الـمادة الثانية اعـلاه	claude:sonnet
+370101	law/288318/art/2 مكرر	law/288318/art/4	cites	model	linked	legislation	288318	2 مكرر	288318	4	lb/decision/self/art/4	أولا	this text	الـمقطع «أولا» من الـمادة الرابعة ادناه	claude:sonnet
+370102	law/288318/art/2 مكرر	law/288318/art/2	cites	model	linked	legislation	288318	2 مكرر	288318	2	lb/decision/self/art/2	رابعا	this text	الـمقـطـع «رابعاً» مـن الـمـادة الثانية أعلاه	claude:sonnet
+370103	law/288318/art/2 مكرر	law/288318/art/3	cites	model	linked	legislation	288318	2 مكرر	288318	3	lb/decision/self/art/3	سادسا	this text	الـمـقـطـع «سادسا» من الـمادة الثالثة من هذا القرار	claude:sonnet
+370104	law/288318/art/2 مكرر	law/288318/art/2	cites	model	linked	legislation	288318	2 مكرر	288318	2	lb/decision/self/art/2	أولا (ب)	this text	البندين (ب) و(ج) من الـمقطع «أولا» من الـمادة الثانية اعلاه	claude:sonnet
+370105	law/288318/art/2 مكرر	law/288318/art/2	cites	model	linked	legislation	288318	2 مكرر	288318	2	lb/decision/self/art/2	أولا (ج)	this text	البندين (ب) و(ج) من الـمقطع «أولا» من الـمادة الثانية اعلاه	claude:sonnet
+370106	law/288318/art/3	law/288318/art/3	derogates	model	linked	legislation	288318	3	288318	3	lb/decision/self/art/3	خامسا	this text	خلافا لأحكام البند الثاني من الـمقطع «خامسا» من هذه الـمادة	claude:sonnet
+370107	law/288318/art/3	law/288318/art/4	cites	model	linked	legislation	288318	3	288318	4	lb/decision/self/art/4	\N	this text	الـمادة الرابعة ادناه	claude:sonnet
+370108	law/288318/art/3	law/288318/art/2	cites	model	linked	legislation	288318	3	288318	2	lb/decision/self/art/2	رابعا	this text	الـمقطع «رابعاً» من الـمادة الثانية أعلاه	claude:sonnet
+370109	law/288318/art/4	law/333070	note_repealed_by	model	linked	legislation	288318	4	333070	\N	lb/decision/2025-02-20/13702	\N	number and date	القرار الوسيط13702 ت 20/2/2025	claude:sonnet
+370110	law/288318/art/8	law/244905/art/208	cites	model	linked	legislation	288318	8	244905	208	lb/law/قانون-النقد-والتسليف/art/208	\N	code name	الـمادة 208 من قانون النقد والتسليف	claude:sonnet
+370111	law/288318/art/8	law/288318	cites	model	linked	legislation	288318	8	288318	\N	lb/decision/self	\N	this text	بأحكام هذا القرار	claude:sonnet
+370112	law/326996/art/4	law/326996/art/4	derogates	model	linked	legislation	326996	4	326996	4	lb/decision/self/art/4	\N	this text	استثناءً لأحكام الفقرة السابقة من البند (4) هذا	claude:sonnet
+370113	law/329621/art/1	law/206106/art/4	replace	model	linked	legislation	329621	1	206106	4	lb/decree/2022-02-01/7352/art/4	\N	number and name	تعدل الـمادة الرابعة من الـمرسوم رقم 7352 تاريخ 1/2/2022	claude:sonnet
+370114	law/329877/art/2	law/329877/art/5	cites	model	linked	legislation	329877	2	329877	5	lb/decision/self/art/5	\N	this text	الـمادة الخامسة ادناه	claude:sonnet
+370115	law/329877/art/3	law/329877	cites	model	linked	legislation	329877	3	329877	\N	lb/decision/self	\N	this text	احكام هذا القرار	claude:sonnet
+370116	law/329877/art/5	law/333067	note_repealed_by	model	linked	legislation	329877	5	333067	\N	lb/decision/2025-02-20/13701	البند ب	number and date	القرار الوسيط13701 ت 20/2/2025	claude:sonnet
+370117	law/329877/art/6	law/329877/art/5	cites	model	linked	legislation	329877	6	329877	5	lb/decision/self/art/5	\N	this text	الـمادة الخامسة اعلاه	claude:sonnet
+370118	law/329877/art/6	law/329877/art/6	cites	model	linked	legislation	329877	6	329877	6	lb/decision/self/art/6	ثالثا	this text	الـمقطع «ثالثا» من هذه الـمادة	claude:sonnet
+370119	law/329877/art/8	law/244905/art/208	cites	model	linked	legislation	329877	8	244905	208	lb/law/قانون-النقد-والتسليف/art/208	\N	code name	الـمادة 208 من قانون النقد والتسليف	claude:sonnet
+370120	law/329877/art/8	law/329877	cites	model	linked	legislation	329877	8	329877	\N	lb/decision/self	\N	this text	بأحكام هذا القرار	claude:sonnet
+370121	law/330076/art/36	law/244384/art/10	replace	model	linked	legislation	330076	36	244384	10	lb/law/1988-08-12/60/art/10	\N	number and date	تعاد صياغة المادة 10 من القانون رقم 60/1988	claude:sonnet
+370122	law/330076/art/36	\N	derogates	model	unresolved	legislation	330076	36	\N	\N	lb/unknown	\N	names no text	خلافاً لأي نص آخر	claude:sonnet
+370123	law/330076/art/37	law/307720/art/99	replace	model	linked	legislation	330076	37	307720	99	lb/law/2022-11-15/10/art/99	\N	number and date	تعدل المادة 99 من القانون النافذ حكما رقم 10 تاريخ 15/11/2022	claude:sonnet
+370124	law/331065/art/4	\N	cites	model	unresolved	legislation	331065	4	\N	\N	lb/decree	\N	names no text	الـمرسوم الصادر عن مجلس الوزراء	claude:sonnet
+370125	law/333054/art/1	law/244510/art/184	cites	model	linked	legislation	333054	1	244510	184	lb/law/1990/17/art/184	\N	number and year	الـمادة 184 من القانون رقم 17/1990	claude:sonnet
+370126	law/333054/art/1	law/179571/art/33	cites	model	linked	legislation	333054	1	179571	33	lb/decree-law/1959/112/art/33	\N	number and year	الـمادة 33 من الـمرسوم الاشتراعي رقم 112/59	claude:sonnet
+370127	law/333054/art/1	law/244510/art/159	cites	model	linked	legislation	333054	1	244510	159	lb/law/1990/17/art/159	\N	number and year	الـمادة 159 من القانون رقم 17/1990	claude:sonnet
+370128	law/333054/art/1	law/179571/art/28	cites	model	linked	legislation	333054	1	179571	28	lb/decree-law/1959/112/art/28	البند 4	number and year	البند 4 من الـمادة 28 من الـمرسوم الاشتراعي رقم 112/1959	claude:sonnet
+370129	law/333054/art/1	law/179571/art/40	cites	model	linked	legislation	333054	1	179571	40	lb/decree-law/1959/112/art/40	البند 2	number and year	البند 2 من الـمادة 40 من الـمرسوم الاشتراعي رقم 112/59	claude:sonnet
+370130	law/333054/art/2	\N	repeal	model	unresolved	legislation	333054	2	\N	\N	lb/decision/2006/2065	\N	several texts with that number	القرار رقم 2065/2006	claude:sonnet
+370131	law/333054/art/2	law/230156	repeal	model	linked	legislation	333054	2	230156	\N	lb/decision/2011/1291	\N	number and year	القرار رقم 1291/2011	claude:sonnet
+370132	law/333054/art/2	law/326861	repeal	model	linked	legislation	333054	2	326861	\N	lb/decision/2022/1138	\N	number and year	القرار رقم 1138/2022	claude:sonnet
+370133	law/333096/art/6	law/185603	cites	model	linked	legislation	333096	6	185603	\N	lb/unknown/قانون-ضريبه-الدخل	الباب الأول	name	ضريبة الباب الأول من قانون ضريبة الدخل	claude:sonnet
+370134	law/333606/art/10	law/333606/art/3	cites	model	linked	legislation	333606	10	333606	3	lb/law/self/art/3	\N	this text	الـمادة الثالثة من هذا القانون	claude:sonnet
+370135	law/333606/art/10	law/333606/art/10	cites	model	linked	legislation	333606	10	333606	10	lb/law/self/art/10	أ	this text	الفقرتين «أ» و«ب» من هذه الـمادة	claude:sonnet
+370136	law/333606/art/10	law/333606/art/10	cites	model	linked	legislation	333606	10	333606	10	lb/law/self/art/10	ب	this text	الفقرتين «أ» و«ب» من هذه الـمادة	claude:sonnet
+370137	law/333606/art/10	law/333606	cites	model	linked	legislation	333606	10	333606	\N	lb/law/self	\N	this text	تطبق أحكام هذا القانون	claude:sonnet
+370138	law/333606/art/12	law/201129	cites	model	linked	legislation	333606	12	201129	\N	lb/decree-law/1967/11	\N	number and year	الـمرسوم الاشتراعي الـرقـم 11/1967	claude:sonnet
+370139	law/333606/art/12	law/333606/art/12	cites	model	linked	legislation	333606	12	333606	12	lb/law/self/art/12	ب	this text	الفقرة «ب»	claude:sonnet
+370140	law/333606/art/12	law/333606	cites	model	linked	legislation	333606	12	333606	\N	lb/law/self	\N	this text	بحكم هذا القانون	claude:sonnet
+370141	law/333606/art/13	law/246516/art/43	cites	model	linked	legislation	333606	13	246516	43	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/43	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370142	law/333606/art/13	law/246516/art/44	cites	model	linked	legislation	333606	13	246516	44	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/44	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370143	law/333606/art/13	law/246516/art/45	cites	model	linked	legislation	333606	13	246516	45	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/45	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370144	law/333606/art/13	law/246516/art/46	cites	model	linked	legislation	333606	13	246516	46	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/46	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370145	law/333606/art/13	law/246516/art/47	cites	model	linked	legislation	333606	13	246516	47	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/47	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370146	law/333606/art/13	law/246516/art/48	cites	model	linked	legislation	333606	13	246516	48	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/48	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370147	law/333606/art/13	law/246516/art/49	cites	model	linked	legislation	333606	13	246516	49	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/49	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370148	law/333606/art/13	law/246516/art/50	cites	model	linked	legislation	333606	13	246516	50	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/50	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370149	law/333606/art/13	law/246516/art/51	cites	model	linked	legislation	333606	13	246516	51	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/51	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370150	law/333606/art/13	law/246516/art/52	cites	model	linked	legislation	333606	13	246516	52	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/52	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370151	law/333606/art/13	law/246516/art/53	cites	model	linked	legislation	333606	13	246516	53	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/53	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370152	law/333606/art/13	law/246516/art/54	cites	model	linked	legislation	333606	13	246516	54	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/54	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370153	law/333606/art/13	law/246516/art/55	cites	model	linked	legislation	333606	13	246516	55	lb/law/2014-05-09/قانون-الايجارات-الجديد/art/55	الباب الرابع	date and name	قانون الإيجارات الجديد تاريخ 9/5/2014	claude:sonnet
+370154	law/333606/art/5	law/333606	cites	model	linked	legislation	333606	5	333606	\N	lb/law/self	\N	this text	الـمادة الحاضرة	claude:sonnet
+370155	law/333606/art/7	law/258423	cites	model	linked	legislation	333606	7	258423	\N	lb/law/1992/159	\N	number and year	القانون رقم 159/92	claude:sonnet
+370156	law/333606/art/8	law/244565	cites	model	linked	legislation	333606	8	244565	\N	lb/law/قانون-اصول-المحاكمات-المدنيه	\N	name	تطبق عليه أصول التبليغ الـمنصوص عليها في قانون أصول الـمحاكمات الـمدنية	claude:sonnet
+370157	law/333606/art/8	law/333606	cites	model	linked	legislation	333606	8	333606	\N	lb/law/self	\N	this text	من تاريخ نفاذ هذا القانون	claude:sonnet
+370158	law/333606/art/8	law/333606/art/8	cites	model	linked	legislation	333606	8	333606	8	lb/law/self/art/8	أ	this text	الفقرة «أ» من هذه الـمادة	claude:sonnet
+370159	law/333606/art/8	law/333606/art/8	cites	model	linked	legislation	333606	8	333606	8	lb/law/self/art/8	هـ	this text	الفقرة «هـ» أعلاه	claude:sonnet
+370160	law/333606/art/8	law/333606/art/3	cites	model	linked	legislation	333606	8	333606	3	lb/law/self/art/3	\N	this text	الـمادة الثالثة، بفقرتيها، من هذا القانون	claude:sonnet
+370161	law/333606/art/9	law/201129/art/5	cites	model	linked	legislation	333606	9	201129	5	lb/decree-law/1967/11/art/5	\N	number and year	الـمادة /5/ وما يليها من الـمرسوم الاشتراعي الرقم 11/1967	claude:sonnet
+370162	law/333606/art/9	law/333606/art/9	cites	model	linked	legislation	333606	9	333606	9	lb/law/self/art/9	\N	this text	أحكام هذه الـمادة	claude:sonnet
+370163	law/335040/art/3	law/244626	cites	model	linked	legislation	335040	3	244626	\N	lb/decree/1962-10-09/10830	\N	number and date, other kind	القانون الـمنشور بالـمرسوم رقم 10830 تاريخ 9/10/1962 وتعديلاته	claude:sonnet
+370164	law/335040/art/3	law/246318	cites	model	linked	legislation	335040	3	246318	\N	lb/law/2008-11-11/44	\N	number and date	قانون الاجراءات الضريـبـية رقم 44 تاريخ 11/11/2008 وتعديلاته	claude:sonnet
+370165	law/335698/art/1 اصدار	\N	cites	model	unresolved	legislation	335698	1 اصدار	\N	\N	lb/decree/2025-09-05/1105	\N	several texts with that number	الـمرسوم رقم 1105 تاريخ 5 أيلول 2025	claude:sonnet
