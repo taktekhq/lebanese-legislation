@@ -261,6 +261,11 @@ func (b *builder) editorial(changes []*change, ix *amend.Index) ([]*change, erro
 	if err != nil {
 		return nil, err
 	}
+	alias, err := b.aliases()
+	if err != nil {
+		return nil, err
+	}
+	ds = amend.Follow(ds, alias)
 	amending := func(byLaw int, byArt string) (string, bool) {
 		var text string
 		err := b.conn.QueryRow(b.ctx, `SELECT text_ar FROM legislation_article WHERE law_id = $1 AND number = $2`, byLaw, byArt).Scan(&text)
@@ -269,15 +274,41 @@ func (b *builder) editorial(changes []*change, ix *amend.Index) ([]*change, erro
 	return applyDecisions(changes, ds, ix, amending, b.rep.note), nil
 }
 
+// aliases is legislation_alias: a scanned text's id to the Centre's id for
+// the same text, once the Centre has published it.
+func (b *builder) aliases() (map[int]int, error) {
+	rows, err := b.conn.Query(b.ctx, `SELECT id, law_id FROM legislation_alias`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	alias := map[int]int{}
+	for rows.Next() {
+		var id, law int
+		if err := rows.Scan(&id, &law); err != nil {
+			return nil, err
+		}
+		alias[id] = law
+	}
+	return alias, rows.Err()
+}
+
 // applyDecisions applies a person's decisions to the pattern pass's changes.
 // A repeal also takes a change whose text the pattern pass couldn't name
 // (Law 68/2026, article 4: "من قانون العقوبات والمواد" read as one name). A
 // decision on a change the pattern pass never read adds it: an apply with
 // the wording between the article's « », a repeal with no wording. A reject
 // that matches nothing here may be the model's link (modelout.Graph drops it).
+// A decision that amends a text this build does not hold is noted and left
+// out: written as a change it would break amendment's foreign key, and one
+// row in a hand-kept file would stop the whole build.
 func applyDecisions(changes []*change, ds []amend.Decision, ix *amend.Index,
 	amending func(byLaw int, byArt string) (string, bool), note func(string, ...any)) []*change {
 	for _, d := range ds {
+		if d.Decision != amend.DecideReject && ix != nil && ix.Law(d.Law) == nil {
+			note("amendments.tsv: %s: the amended text %d is not in this build", d.Line, d.Law)
+			continue
+		}
 		found := false
 		for _, c := range changes {
 			if c.byLaw != d.ByLaw || c.byArticle != d.ByArticle || c.article != d.Article {

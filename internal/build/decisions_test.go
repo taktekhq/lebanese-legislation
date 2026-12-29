@@ -23,7 +23,9 @@ func TestDecisionsRepealPenalCode43(t *testing.T) {
 	}
 	gazette := time.Date(2026, 8, 20, 0, 0, 0, 0, time.UTC)
 	ix := amend.NewIndex([]amend.Law{{ID: 2000200346, Kind: "قانون", Number: "68",
-		Issued: time.Date(2026, 8, 17, 0, 0, 0, 0, time.UTC), Gazette: gazette, InForce: true}})
+		Issued: time.Date(2026, 8, 17, 0, 0, 0, 0, time.UTC), Gazette: gazette, InForce: true},
+		{ID: 244611, Kind: "مرسوم اشتراعي", Number: "340", InForce: true, Code: true}, // Penal Code
+		{ID: 244483, Kind: "قانون", Number: "328", InForce: true, Code: true}})        // Code of Criminal Procedure
 	read := []*change{{byLaw: 2000200346, byArticle: "4", seq: 1, action: amend.Repeal, article: "43",
 		effective: gazette, status: "review", reasons: []string{"name not found"}, method: "pattern"}}
 	all, err := amend.ParseDecisions(db.Amendments)
@@ -74,5 +76,52 @@ func TestDecisionsRepealPenalCode43(t *testing.T) {
 	}
 	for _, n := range notes {
 		t.Errorf("note: %s", n)
+	}
+}
+
+// Law 71/2026 restates article 2 of Law 23/2025. Both came from Gazette
+// scans; on 29 Dec 2026 the Centre published Law 23/2025 as text 334808, the
+// scan was left out, and the decision still named the scan's id: the build
+// wrote an amendment of a text it had not built and stopped on the foreign
+// key. The decision now follows the alias to the Centre's text.
+func TestDecisionFollowsAScanTheCentrePublished(t *testing.T) {
+	const scan23, centre23, law71 = 2000197086, 334808, 2000200594
+	all, err := amend.ParseDecisions(db.Amendments)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ds []amend.Decision
+	for _, d := range all {
+		if d.ByLaw == law71 {
+			ds = append(ds, d)
+		}
+	}
+	if len(ds) != 1 || ds[0].Law != scan23 {
+		t.Fatalf("db/amendments.tsv no longer has the one row from Law 71/2026 against the scan of Law 23/2025: %+v", ds)
+	}
+	amending := func(byLaw int, byArt string) (string, bool) {
+		return "تعدل المادة ٢ لتصبح «النص الجديد».", byLaw == law71 && byArt == "2"
+	}
+	run := func(laws []amend.Law, alias map[int]int) ([]*change, []string) {
+		var notes []string
+		note := func(f string, a ...any) { notes = append(notes, f) }
+		return applyDecisions(nil, amend.Follow(ds, alias), amend.NewIndex(laws), amending, note), notes
+	}
+	by := amend.Law{ID: law71, Kind: "قانون", Number: "71", InForce: true}
+
+	// The Centre has it: the change is on the Centre's text.
+	got, notes := run([]amend.Law{by, {ID: centre23, Kind: "قانون", Number: "23", InForce: true}}, map[int]int{scan23: centre23})
+	if len(got) != 1 || got[0].law != centre23 || got[0].article != "2" || got[0].status != "applied" || len(notes) != 0 {
+		t.Errorf("with the alias: changes %+v, notes %v", got, notes)
+	}
+	// Still only a scan: as before.
+	got, notes = run([]amend.Law{by, {ID: scan23, Kind: "قانون", Number: "23", InForce: true}}, nil)
+	if len(got) != 1 || got[0].law != scan23 || len(notes) != 0 {
+		t.Errorf("without an alias: changes %+v, notes %v", got, notes)
+	}
+	// The amended text is in neither form: a note, and no change to break the foreign key.
+	got, notes = run([]amend.Law{by}, nil)
+	if len(got) != 0 || len(notes) != 1 {
+		t.Errorf("amended text missing: changes %+v, notes %v", got, notes)
 	}
 }
