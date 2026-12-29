@@ -14,9 +14,12 @@ import (
 
 // Texts the Lebanese University has not published yet, read from scans of
 // the Gazette's own pages (lebgazette sader-bundle: one folder per text with
-// meta.json, text.json and the page images). The Centre's text always comes
-// first: a scan whose kind, number and year match a text the Centre holds is
-// not loaded, and its address is kept as an alias of the Centre's.
+// meta.json, text.json and the page images). The Centre's text comes first:
+// a scan whose kind, number and year match a text the Centre holds is not
+// loaded, and its address is kept as an alias of the Centre's. The one
+// exception is a text the Centre published with no wording in its articles
+// (shellKey, load.go): the scan stays, and the Centre's shell is left out
+// until the Centre fills it in.
 
 // ScanIDBase starts the ids of scanned texts, far above the Centre's LawIDs.
 // A scan keeps its id while it is shown: ScanIDBase + its id at the source.
@@ -59,7 +62,7 @@ var aliasCols = []string{"id", "law_id"}
 
 func (b *builder) scans() error {
 	if b.Scans == "" {
-		return nil
+		return b.loadShells(newRows(), nil)
 	}
 	metas, err := filepath.Glob(filepath.Join(b.Scans, "*", "meta.json"))
 	if err != nil {
@@ -90,6 +93,7 @@ func (b *builder) scans() error {
 	issues := readIssueIndex(filepath.Join(b.Scans, "issues.tsv"))
 	r := newRows()
 	seen := map[string]int{}
+	held := map[string]int{} // scans held back whose text the Centre has as a shell
 	for _, f := range metas {
 		var m scanMeta
 		raw, err := os.ReadFile(f)
@@ -143,11 +147,17 @@ func (b *builder) scans() error {
 		// readers that disagree on more than a word in ten.
 		if len(st.Articles) == 0 && st.Closing == "" {
 			b.rep.note("scan %d held back: no article and no closing found", m.ID)
+			held[key] = id
 			continue
 		}
 		if m.Agreement < 0.90 {
 			b.rep.note("scan %d held back: the readers agree on %.0f%% of the words", m.ID, 100*m.Agreement)
+			held[key] = id
 			continue
+		}
+		if shell, ok := b.shells[key]; ok {
+			delete(b.shells, key)
+			b.rep.note("text %d: the Centre published it with no wording in its articles; scan %d stays in its place", shell.law.ID, m.ID)
 		}
 
 		if err := b.ensure("legislation_kind", "kind", m.Kind, b.kinds); err != nil {
@@ -215,6 +225,28 @@ func (b *builder) scans() error {
 		b.rep.Scans++
 		b.rep.ScanArticles += len(st.Articles)
 	}
+	return b.loadShells(r, held)
+}
+
+// loadShells loads the Centre's texts that were set aside for having no
+// wording (shellKey) and that no scan stands in for, then writes r. A scan
+// of such a text that was held back keeps its address as an alias of the
+// Centre's, as any scan the Centre has published does.
+func (b *builder) loadShells(r *rows, held map[string]int) error {
+	keys := make([]string, 0, len(b.shells))
+	for key := range b.shells {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	for _, key := range keys {
+		d := b.shells[key]
+		b.addLaw(r, d)
+		if id, ok := held[key]; ok {
+			r.add("legislation_alias", aliasCols, id, d.law.ID)
+			b.rep.ScansCentre++
+		}
+	}
+	b.shells = map[string]lawDoc{}
 	return b.flush(r, "legislation", "legislation_scan", "legislation_alias", "legislation_section", "legislation_article")
 }
 

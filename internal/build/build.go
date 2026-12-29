@@ -62,6 +62,7 @@ type builder struct {
 	kinds, courts  map[string]bool
 	laws           map[int]bool // loaded texts, for foreign keys
 	sections       map[int]bool
+	shells         map[string]lawDoc // Centre texts with no wording, by kind, number and year, until scans() decides (scans.go)
 	articleIDs     map[int]bool
 	gazette        map[int][2]string // law id -> printed gazette number, date
 	rep            *Report
@@ -85,7 +86,7 @@ func Run(ctx context.Context, o Options) (*Report, error) {
 	defer conn.Close(context.Background())
 	b := &builder{Options: o, ctx: ctx, conn: conn,
 		kinds: map[string]bool{}, courts: map[string]bool{}, laws: map[int]bool{},
-		sections: map[int]bool{}, articleIDs: map[int]bool{}, gazette: map[int][2]string{},
+		sections: map[int]bool{}, shells: map[string]lawDoc{}, articleIDs: map[int]bool{}, gazette: map[int][2]string{},
 		rep: newReport()}
 	b.rep.Only = o.Only
 	start := time.Now()
