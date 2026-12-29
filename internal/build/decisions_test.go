@@ -80,12 +80,12 @@ func TestDecisionsRepealPenalCode43(t *testing.T) {
 }
 
 // Law 71/2026 restates article 2 of Law 23/2025. Both came from Gazette
-// scans; on 29 Dec 2026 the Centre published Law 23/2025 as text 334808, the
+// scans; by 29 Dec 2026 the Centre had published Law 23/2025 as text 333977, the
 // scan was left out, and the decision still named the scan's id: the build
 // wrote an amendment of a text it had not built and stopped on the foreign
 // key. The decision now follows the alias to the Centre's text.
 func TestDecisionFollowsAScanTheCentrePublished(t *testing.T) {
-	const scan23, centre23, law71 = 2000197086, 334808, 2000200594
+	const scan23, centre23, law71 = 2000197086, 333977, 2000200594
 	all, err := amend.ParseDecisions(db.Amendments)
 	if err != nil {
 		t.Fatal(err)
