@@ -132,8 +132,11 @@ type reviewFailed struct {
 	reasons []string
 }
 
+// Error is the message -notify gets: a first line short enough to be a
+// subject (a chat tool refused the old 131 characters, so no failed review
+// was ever announced), then the pull request and the reasons, one a line.
 func (r reviewFailed) Error() string {
-	return fmt.Sprintf("Lebanese Legislation data PR #%d (https://github.com/%s/pull/%d) was not merged by the nightly review:\n- %s",
+	return fmt.Sprintf("Data PR #%d was not merged by the nightly review\n- https://github.com/%s/pull/%d\n- %s",
 		r.pr, r.repo, r.pr, strings.Join(r.reasons, "\n- "))
 }
 
@@ -383,7 +386,15 @@ func reviewData(o options, base, head string) (review, error) {
 			return r, err
 		}
 		if len(gone) > o.maxRemoved {
-			r.reasons = append(r.reasons, fmt.Sprintf("%d rows of %s disappear (limit %d), first %s", len(gone), t, o.maxRemoved, strings.Join(gone[:min(5, len(gone))], ", ")))
+			reason := fmt.Sprintf("%d rows of %s disappear (limit %d), first %s", len(gone), t, o.maxRemoved, strings.Join(gone[:min(5, len(gone))], ", "))
+			// Said, not excused: a person still decides. A scan the Centre has
+			// since published leaves under its old id and stays under the Centre's.
+			if moved, err := movedIDs(o.dir, base, head, t, gone); err != nil {
+				return r, err
+			} else if moved > 0 {
+				reason += fmt.Sprintf("; %d of them moved to another id (legislation_alias)", moved)
+			}
+			r.reasons = append(r.reasons, reason)
 		} else if len(gone) > 0 {
 			r.summary = append(r.summary, fmt.Sprintf("%s removed: %s", t, strings.Join(gone, ", ")))
 		}
@@ -472,6 +483,32 @@ func removedIDs(dir, base, head, table string) ([]string, error) {
 	}
 	sort.Strings(gone)
 	return gone, nil
+}
+
+// movedIDs counts the legislation rows in gone that head's legislation_alias
+// points on to another text: scanned texts the Centre has since published.
+// The alias rows of texts that just left are new, so they are in the files
+// tableLines reads (the changed ones).
+func movedIDs(dir, base, head, table string, gone []string) (int, error) {
+	if table != "legislation" {
+		return 0, nil
+	}
+	_, alias, err := tableLines(dir, base, head, "legislation_alias")
+	if err != nil {
+		return 0, err
+	}
+	from := map[string]bool{}
+	for _, l := range alias {
+		id, _, _ := strings.Cut(l, "\t")
+		from[id] = true
+	}
+	n := 0
+	for _, id := range gone {
+		if from[id] {
+			n++
+		}
+	}
+	return n, nil
 }
 
 // changedLines counts the table's rows at base that are not, as they are, at head.

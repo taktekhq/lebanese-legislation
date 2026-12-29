@@ -365,3 +365,19 @@ func TestRunRefusesAHeadThatMovedOutsideData(t *testing.T) {
 		t.Fatalf("merged %q comments %d", merged, comments)
 	}
 }
+
+// The message's first line is its subject: the chat tool the notify command
+// posts through takes at most 70 characters there, and refused the old one.
+func TestReviewFailedMessage(t *testing.T) {
+	msg := reviewFailed{repo: "taktekhq/lebanese-legislation", pr: 123456, reasons: []string{"one", "two"}}.Error()
+	lines := strings.Split(msg, "\n")
+	if len(lines) != 4 || len(lines[0]) > 70 || strings.HasPrefix(lines[0], "-") {
+		t.Fatalf("first line %q (%d characters), %d lines", lines[0], len(lines[0]), len(lines))
+	}
+	want := []string{"- https://github.com/taktekhq/lebanese-legislation/pull/123456", "- one", "- two"}
+	for i, w := range want {
+		if lines[i+1] != w {
+			t.Errorf("line %d: %q, want %q", i+2, lines[i+1], w)
+		}
+	}
+}
