@@ -34,6 +34,7 @@ jobs:
       - name: Scraper
         run: |
           python -m compileall -q scraper/ulscrape
+          (cd scraper && python -m unittest discover -s tests)
           bash scraper/bin/check-archive_test.sh
       - name: Site scripts (legislation.js, language.js)
         run: node --test scripts/*.test.cjs

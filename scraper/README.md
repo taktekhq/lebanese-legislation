@@ -19,6 +19,7 @@ bin/ul-scrape verify      # fetch anything the site links to that we lack
 bin/ul-scrape rehash      # offline: recompute presence + hashes from blobs
 bin/ul-scrape articles    # full text of every law, then each article page
 bin/ul-scrape export      # mirror held pages into ../archive (the archive submodule)
+bin/ul-scrape import      # offline: rebuild the store from an archive (export's inverse)
 bin/publish               # export, then commit + push per type to the archive repository
 ```
 
@@ -158,6 +159,44 @@ documents, so the whole corpus is revalidated on a rolling basis and edits are
 captured in `version`.
 
 A lock file prevents a 05:00 run from overlapping a still-running backfill.
+
+## The store and the archive must agree
+
+`export` makes the archive a mirror of the store: it writes what changed and
+deletes every archived page the store does not hold. That is right for the
+few records the site drops in a day, and ruinous when the store itself lost
+its pages (a wiped disk, a wrong `UL_DATA`, a fresh checkout). On 22 Dec 2026
+a store that had been recreated empty and was refilling from zero took 430,000
+pages out of the published archive this way.
+
+So `export` checks before it writes anything. If any type would lose more
+than 1% of its archived pages (and more than 3 pages), it prints the count per
+type, writes nothing and exits 3, which stops `bin/publish` before its first
+commit:
+
+```
+[export] refused: the store data does not hold pages that ../archive does, and exporting would delete them:
+[export]   law: 86,184 of 101,656 archived pages are not in the store
+```
+
+If the site really did drop that many, run it once with `--max-removed 100`.
+If the store is the one that is wrong, rebuild it from the archive:
+
+```bash
+git submodule update --init archive      # or any checkout of the archive repository
+bin/ul-scrape import --from ../archive --complete
+```
+
+`import` is `export` backwards and needs no network. Every archived page
+comes back as the current version with the archive's dates and hashes; a page
+the store already fetched again keeps the archive's copy when its content is
+the same, and stays current when it is newer. `--complete` tells the store
+the id spaces were fully swept, which is true of the published archive, so
+`daily` goes back to looking for new ids and rechecking instead of probing
+every id again. This is also the quick way to start your own scraper: clone
+the archive, import it, and run `daily`, instead of a 45-hour backfill.
+About 600,000 pages import in under an hour. It is safe to interrupt and to
+run twice.
 
 ## Politeness
 

@@ -8,11 +8,15 @@
     ul-scrape rehash     offline: recompute presence + hashes from stored blobs
     ul-scrape articles   full text of every law, then each article page (resumable)
     ul-scrape export     mirror held pages into the git-tracked ../archive
+    ul-scrape import     offline: rebuild the store from an archive (export's inverse)
 """
 from __future__ import annotations
 
 import argparse
+import collections
+import hashlib
 import os
+import re
 import sqlite3
 import sys
 import time
@@ -493,6 +497,69 @@ def cmd_rehash(args):
         f"{rehashed:,} rehashed; absent baselines cleared")
 
 
+# A type may lose this many archived pages in one export whatever its size;
+# above that, --max-removed (a percentage of the type) decides.
+MIN_REMOVED = 3
+
+
+def _archive_types(out: Path) -> list[str]:
+    """Document types an archive directory indexes (<type>.tsv or its parts)."""
+    names = set()
+    for path in out.glob("*.tsv"):
+        m = re.fullmatch(r"([a-z]+)(?:-[0-9][0-9])?", path.stem)
+        if m and m.group(1) != "pages":
+            names.add(m.group(1))
+    return sorted(names)
+
+
+def _read_index(out: Path, typ: str) -> dict[int, list[str]]:
+    """A type's archive index, single file or parts: {doc_id: the row's fields}."""
+    index = out / f"{typ}.tsv"
+    rows = {}
+    for path in ([index] if index.exists() else []) + sorted(out.glob(f"{typ}-[0-9][0-9].tsv")):
+        for line in path.read_text(encoding="utf-8").split("\n")[1:]:
+            f = line.split("\t")
+            if len(f) >= 7:
+                rows[int(f[0])] = f
+    return rows
+
+
+def _page_file(url: str) -> str:
+    """File name of an index page in archive/pages/, from its url."""
+    return re.sub(r"[^A-Za-z0-9.=-]+", "_", url.split("/", 3)[-1]) + ".html"
+
+
+def _export_losses(db, out: Path, max_pct: float) -> list[str]:
+    """Types an export would strip of more pages than a day's removals explain.
+
+    Export deletes every archived page the store does not hold, which is right
+    for the handful of records the site drops and ruinous for a store that
+    lost its own pages: on 22 Dec 2026 a store recreated empty took 430,000
+    pages out of the published archive. One line per type over the limit.
+    """
+    over = []
+
+    def check(name, archived, held):
+        gone = len(archived - held)
+        if gone > max(MIN_REMOVED, len(archived) * max_pct / 100):
+            over.append(f"{name}: {gone:,} of {len(archived):,} archived pages "
+                        "are not in the store")
+
+    for typ in _archive_types(out):
+        held = {r[0] for r in db.execute(
+            "SELECT d.doc_id FROM doc d JOIN blob b ON b.blob_sha=d.blob_sha"
+            " WHERE d.type=? AND d.present=1", (typ,))}
+        check(typ, set(_read_index(out, typ)), held)
+    pages = out / "pages.tsv"
+    if pages.exists():
+        archived = {line.split("\t")[0] for line in
+                    pages.read_text(encoding="utf-8").split("\n")[1:] if line}
+        held = {r[0] for r in db.execute(
+            "SELECT p.url FROM page p JOIN blob b ON b.blob_sha=p.blob_sha")}
+        check("pages", archived, held)
+    return over
+
+
 def cmd_export(args):
     """Mirror every held document's raw page into the git-tracked archive/.
 
@@ -504,11 +571,27 @@ def cmd_export(args):
     archive/<type>-<id // 100000>.tsv, each with the header, so no file
     reaches GitHub's 100 MB limit and a change only touches its id range.
     Read-only on the manifest, so it runs alongside a crawl without the lock.
+
+    Refuses, exit 3 and nothing written, when any type would lose more than
+    --max-removed percent of its archived pages (see _export_losses).
     """
     import gzip
     out = Path(args.out) if args.out else ROOT.parent / "archive"
     db = sqlite3.connect(f"file:{DATA / 'manifest.sqlite'}?mode=ro", uri=True)
     log = make_logger(DATA / "logs", args.quiet)
+    losses = _export_losses(db, out, args.max_removed)
+    if losses:
+        lines = [f"[export] refused: the store {DATA} does not hold pages that "
+                 f"{out} does, and exporting would delete them:"]
+        lines += [f"[export]   {loss}" for loss in losses]
+        lines.append("[export] nothing was written. If the store lost its pages, "
+                     "rebuild it with `ul-scrape import --from <archive>`; if the "
+                     "site really dropped them, rerun with --max-removed 100.")
+        for line in lines:
+            log(line)
+            if args.quiet:  # the reason still reaches the caller's stderr
+                print(line, file=sys.stderr, flush=True)
+        sys.exit(3)
     cols = ("doc_id", "url", "title", "first_seen", "last_changed",
             "content_sha", "blob_sha", "raw_bytes")
     types = [r[0] for r in db.execute("SELECT DISTINCT type FROM doc WHERE present=1")]
@@ -516,11 +599,7 @@ def cmd_export(args):
     for typ in sorted(types):
         index = out / f"{typ}.tsv"
         parts = sorted(out.glob(f"{typ}-[0-9][0-9].tsv"))
-        prev = {}
-        for old in ([index] if index.exists() else []) + parts:
-            for line in old.read_text(encoding="utf-8").splitlines()[1:]:
-                f = line.split("\t")
-                prev[int(f[0])] = f[6]
+        prev = {doc_id: f[6] for doc_id, f in _read_index(out, typ).items()}
         rows = db.execute(
             "SELECT d.doc_id, d.url, d.title, d.first_seen, d.last_changed, d.content_sha,"
             " d.blob_sha, d.raw_bytes, b.path FROM doc d JOIN blob b ON b.blob_sha=d.blob_sha"
@@ -556,8 +635,6 @@ def cmd_export(args):
         log(f"[export] {typ}: {len(rows):,} held, {wrote:,} written, {len(prev):,} removed")
 
     # index/listing pages (the site's own totals and year lists), named by url
-    import re
-    name = lambda url: re.sub(r"[^A-Za-z0-9.=-]+", "_", url.split("/", 3)[-1]) + ".html"
     index = out / "pages.tsv"
     prev = {}
     if index.exists():
@@ -569,13 +646,173 @@ def cmd_export(args):
         " FROM page p JOIN blob b ON b.blob_sha=p.blob_sha ORDER BY p.url").fetchall()
     for r in rows:
         if prev.get(r[0]) != r[4]:
-            dest = out / "pages" / name(r[0])
+            dest = out / "pages" / _page_file(r[0])
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(gzip.open(DATA / "blobs" / r[5]).read())
     index.write_text("url\tfirst_seen\tlast_changed\tcontent_sha\tblob_sha\n" + "".join(
         "\t".join("" if v is None else str(v) for v in r[:5]) + "\n" for r in rows),
         encoding="utf-8")
     log(f"[export] pages: {len(rows):,} index pages")
+
+
+def cmd_import(args):
+    """Offline: load an archive, as `export` writes it, into the store.
+
+    Export's inverse, for a store that was lost, or to start from a clone of
+    the archive instead of crawling the site from zero. Afterwards the store
+    holds every archived page, so the next export finds nothing to remove:
+
+    * a document the store lacks, or holds as absent, comes back from the
+      archive with its dates and hashes. It is first in line for `daily`'s
+      recheck, which settles whether the site still serves it;
+    * a document the store holds with the same content takes the archive's
+      copy and dates. The raw bytes of an unchanged page differ on every
+      fetch, so export would otherwise rewrite the whole archive;
+    * a document that differs keeps whichever version changed last as the
+      current one, and the other as history.
+
+    --complete marks each id space as swept, which is right for an archive
+    exported from a finished backfill (the published one is): `daily` then
+    looks for new ids and rechecks, instead of probing every id again.
+    Safe to interrupt and to run twice.
+    """
+    src = Path(args.source) if args.source else ROOT.parent / "archive"
+    types = _archive_types(src)
+    if not types:
+        sys.exit(f"[import] no <type>.tsv index in {src}")
+    store, log = Store(DATA), make_logger(DATA / "logs", args.quiet)
+    db = store.db
+    run = store.start_run("import")
+    upsert_version = (
+        "INSERT INTO version (type,doc_id,content_sha,blob_sha,raw_bytes,first_seen,"
+        "last_seen) VALUES (?,?,?,?,?,?,?) ON CONFLICT(type,doc_id,content_sha) DO UPDATE"
+        " SET blob_sha=excluded.blob_sha, raw_bytes=excluded.raw_bytes,"
+        " first_seen=MIN(first_seen, excluded.first_seen)")
+    total = collections.Counter()
+    for typ in types:
+        if typ not in TARGETS:
+            log(f"[import] {typ}: not a type this scraper knows, skipped")
+            continue
+        have = {r[0]: r[1:] for r in db.execute(
+            "SELECT doc_id, present, content_sha, last_changed FROM doc WHERE type=?",
+            (typ,))}
+        index = _read_index(src, typ)
+        n = collections.Counter()
+        for i, (doc_id, f) in enumerate(sorted(index.items()), 1):
+            try:
+                raw = (src / typ / f"{doc_id // 1000:04d}" / f"{doc_id}.html").read_bytes()
+            except FileNotFoundError:
+                n["missing"] += 1
+                continue
+            url, title, first_seen, changed, content_sha = f[1:6]
+            changed = changed or first_seen
+            blob_sha = store.put_blob(raw)
+            if blob_sha != f[6]:  # not the bytes the index describes: hash what is there
+                content_sha = content_hash(raw)
+                n["rehashed"] += 1
+            cur = have.get(doc_id)
+            seen = db.execute("SELECT 1 FROM version WHERE type=? AND doc_id=? AND"
+                              " content_sha=?", (typ, doc_id, content_sha)).fetchone()
+            if cur is None:
+                db.execute(
+                    "INSERT INTO doc (type,doc_id,url,present,content_sha,blob_sha,"
+                    "raw_bytes,http_status,title,first_seen,last_checked,last_changed,"
+                    "n_versions) VALUES (?,?,?,1,?,?,?,200,?,?,?,?,1)",
+                    (typ, doc_id, url, content_sha, blob_sha, len(raw), title,
+                     first_seen, changed, changed))
+                n["restored"] += 1
+            elif cur[0] == 1 and cur[1] == content_sha:
+                # the archive's row as it stands (its url too: a page first seen
+                # over http keeps that url), or the index would churn
+                db.execute(
+                    "UPDATE doc SET url=?, blob_sha=?, raw_bytes=?,"
+                    " first_seen=MIN(first_seen, ?),"
+                    " last_changed=MIN(COALESCE(last_changed, ?), ?)"
+                    " WHERE type=? AND doc_id=?",
+                    (url, blob_sha, len(raw), first_seen, changed, changed, typ, doc_id))
+                n["same"] += 1
+            elif cur[0] == 1 and (cur[2] or "") >= changed:
+                # fetched after the archive was written: the store's stays current
+                db.execute(
+                    "UPDATE doc SET first_seen=MIN(first_seen, ?), n_versions=n_versions+?"
+                    " WHERE type=? AND doc_id=?",
+                    (first_seen, 0 if seen else 1, typ, doc_id))
+                n["newer"] += 1
+            else:
+                # absent in the store, or the archive's copy changed last
+                db.execute(
+                    "UPDATE doc SET url=?, present=1, content_sha=?, blob_sha=?,"
+                    " raw_bytes=?, http_status=200, title=?,"
+                    " first_seen=MIN(first_seen, ?), last_checked=?, last_changed=?,"
+                    " n_versions=n_versions+? WHERE type=? AND doc_id=?",
+                    (url, content_sha, blob_sha, len(raw), title, first_seen, changed,
+                     changed, 0 if seen else 1, typ, doc_id))
+                n["restored"] += 1
+            db.execute(upsert_version, (typ, doc_id, content_sha, blob_sha, len(raw),
+                                        first_seen, changed))
+            if i % 2_000 == 0:
+                store.commit()
+            if i % 50_000 == 0:
+                log(f"[import] {typ}: {i:,}/{len(index):,}")
+        store.commit()
+        total.update(n)
+        log(f"[import] {typ}: {len(index):,} archived, {n['restored']:,} restored, "
+            f"{n['same']:,} already held, {n['newer']:,} newer in the store, "
+            f"{n['missing']:,} without a file, {n['rehashed']:,} rehashed")
+
+    # index pages. Two urls can share one file name (http and https), so a
+    # file that is not the row's own bytes is another row's page: skip it.
+    pages = src / "pages.tsv"
+    if pages.exists():
+        n = collections.Counter()
+        for line in pages.read_text(encoding="utf-8").split("\n")[1:]:
+            f = line.split("\t")
+            if len(f) < 5:
+                continue
+            url, first_seen, changed, content_sha, want = f[:5]
+            changed = changed or first_seen
+            cur = db.execute("SELECT content_sha FROM page WHERE url=?", (url,)).fetchone()
+            if cur:
+                db.execute("UPDATE page SET first_seen=MIN(first_seen, ?) WHERE url=?",
+                           (first_seen, url))
+            try:
+                raw = (src / "pages" / _page_file(url)).read_bytes()
+            except FileNotFoundError:
+                raw = b""
+            if hashlib.sha256(raw).hexdigest() != want:
+                n["skipped"] += 1
+                continue
+            blob_sha = store.put_blob(raw)
+            if cur is None:
+                db.execute("INSERT INTO page VALUES (?,?,?,?,?,?)",
+                           (url, content_sha, blob_sha, first_seen, changed, changed))
+                n["restored"] += 1
+            elif cur[0] == content_sha:
+                db.execute("UPDATE page SET blob_sha=?, last_changed=MIN(last_changed, ?)"
+                           " WHERE url=?", (blob_sha, changed, url))
+                n["same"] += 1
+            else:
+                n["newer"] += 1
+        store.commit()
+        log(f"[import] pages: {n['restored']:,} restored, {n['same']:,} already held, "
+            f"{n['newer']:,} newer in the store, {n['skipped']:,} skipped")
+
+    # child pages are fetched through their parent's link: read them back now,
+    # so a recheck of an imported article can build its url
+    log(f"[import] harvested links from {_harvest_links(store):,} pages")
+    if total["missing"]:
+        store.finish_run(run, new_docs=total["restored"], errors=total["missing"],
+                         notes=f"import {src} (incomplete)")
+        sys.exit(f"[import] {total['missing']:,} indexed pages have no file in {src}: "
+                 "the archive checkout is incomplete, and so is the store")
+    if args.complete:
+        for typ in types:
+            top = db.execute("SELECT MAX(doc_id) FROM doc WHERE type=? AND present=1",
+                             (typ,)).fetchone()[0]
+            if typ in DEFAULT_TYPES and top:
+                store.save_scan(typ, complete=1, max_id=top)
+        log("[import] id spaces marked complete")
+    store.finish_run(run, new_docs=total["restored"], notes=f"import {src}")
 
 
 def main(argv=None):
@@ -611,9 +848,19 @@ def main(argv=None):
                    help="least-recently-checked documents to revalidate per run")
     p.add_argument("--skip-indexes", action="store_true")
     p.add_argument("--out", help="export: target directory (default ../archive)")
+    p.add_argument("--max-removed", type=float, default=1.0, metavar="PCT",
+                   help="export: refuse when a type would lose more than this "
+                        "percentage of its archived pages (and more than 3); a "
+                        "store that lost its own pages looks exactly like that")
+    p.add_argument("--from", dest="source", metavar="DIR",
+                   help="import: archive directory to load (default ../archive)")
+    p.add_argument("--complete", action="store_true",
+                   help="import: the archive came from a finished sweep, so "
+                        "mark every id space complete")
     p.add_argument("--quiet", action="store_true")
     p.add_argument("cmd", choices=["indexes", "backfill", "daily", "status",
-                                   "verify", "rehash", "articles", "export"])
+                                   "verify", "rehash", "articles", "export",
+                                   "import"])
     args = p.parse_args(argv)
 
     global DATA
@@ -627,7 +874,7 @@ def main(argv=None):
         return cmd_export(args)
     fn = {"indexes": cmd_indexes, "backfill": cmd_backfill, "daily": cmd_daily,
           "verify": cmd_verify, "rehash": cmd_rehash,
-          "articles": cmd_articles}[args.cmd]
+          "articles": cmd_articles, "import": cmd_import}[args.cmd]
     with Lock(DATA / "ul-scrape.lock"):
         fn(args)
 
