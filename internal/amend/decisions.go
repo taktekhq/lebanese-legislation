@@ -66,3 +66,23 @@ func ParseDecisions(s string) ([]Decision, error) {
 	}
 	return out, nil
 }
+
+// Follow rewrites the decisions' text ids through alias, the scanned texts
+// the Centre has since published (legislation_alias: the scan's id to the
+// Centre's). A decision written against a Gazette scan then stays with the
+// text when the Centre publishes it, instead of naming a row that is no
+// longer built: Law 23/2025 moved on 29 Dec 2026, and the decision on its
+// article 2 stopped every nightly build on a foreign key.
+func Follow(ds []Decision, alias map[int]int) []Decision {
+	out := make([]Decision, len(ds))
+	for i, d := range ds {
+		if to, ok := alias[d.ByLaw]; ok {
+			d.ByLaw = to
+		}
+		if to, ok := alias[d.Law]; ok {
+			d.Law = to
+		}
+		out[i] = d
+	}
+	return out
+}

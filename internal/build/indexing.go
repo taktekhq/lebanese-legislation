@@ -118,9 +118,12 @@ func (b *builder) weakPages() error {
 	if err != nil {
 		return err
 	}
-	// One row per text covers its /en/ text page, parts and articles.
-	_, err = b.conn.Exec(b.ctx, `INSERT INTO noindex_page SELECT 'english', id, 0, '`+indexing.ReasonMachineEnglish+`'
-		FROM legislation WHERE id <> ALL($1::int[])`, ids)
+	// One row per text covers its /en/ text page, parts and articles. A text
+	// listed under its scan's id stays popular once the Centre publishes it
+	// and it takes the Centre's id (legislation_alias).
+	_, err = b.conn.Exec(b.ctx, `INSERT INTO noindex_page SELECT 'english', l.id, 0, '`+indexing.ReasonMachineEnglish+`'
+		FROM legislation l WHERE l.id <> ALL($1::int[])
+		AND NOT EXISTS (SELECT 1 FROM legislation_alias a WHERE a.law_id = l.id AND a.id = ANY($1::int[]))`, ids)
 	return err
 }
 

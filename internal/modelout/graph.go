@@ -276,7 +276,24 @@ func Graph(ctx context.Context, conn *pgx.Conn, in GraphInput) (GraphStats, erro
 	if err != nil {
 		return gs, err
 	}
-	edges, gs.Rejected = dropRejected(edges, decisions)
+	// A decision written against a scanned text follows it to the Centre's id.
+	alias := map[int]int{}
+	arows, err := conn.Query(ctx, `SELECT id, law_id FROM legislation_alias`)
+	if err != nil {
+		return gs, err
+	}
+	for arows.Next() {
+		var id, law int
+		if err := arows.Scan(&id, &law); err != nil {
+			arows.Close()
+			return gs, err
+		}
+		alias[id] = law
+	}
+	if err := arows.Err(); err != nil {
+		return gs, err
+	}
+	edges, gs.Rejected = dropRejected(edges, amend.Follow(decisions, alias))
 	out := make([][]any, len(edges))
 	ids := edgeIDs(edges, in.PriorIDs.byIdentity)
 	gs.Edges = map[EdgeKind]int{}
