@@ -1,5 +1,5 @@
 {
- "agreement": 1977,
+ "agreement": 1981,
  "amendment": 3969,
  "article_version": 3994,
  "centre_error": 5,
@@ -8,9 +8,9 @@
  "court": 12,
  "date_correction": 586,
  "doctrine_article": 2574,
- "gazette_entry": 104777,
- "gazette_issue": 6839,
- "graph_edge": 369831,
+ "gazette_entry": 104919,
+ "gazette_issue": 6859,
+ "graph_edge": 370140,
  "legislation": 103719,
  "legislation_alias": 1017,
  "legislation_article": 391706,
@@ -18,13 +18,13 @@
  "legislation_scan": 527,
  "legislation_section": 111174,
  "legislation_title_en": 103106,
- "noindex_page": 204493,
+ "noindex_page": 204496,
  "opinion": 3633,
- "page_state": 166457,
- "reference": 22334,
+ "page_state": 166549,
+ "reference": 22499,
  "research": 50,
- "ruling": 47665,
+ "ruling": 47733,
  "ruling_file": 44766,
  "ruling_page": 274935,
- "source_page": 269097
+ "source_page": 269192
 }
