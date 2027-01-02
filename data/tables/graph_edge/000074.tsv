@@ -96,8 +96,6 @@
 370164	law/335040/art/3	law/246318	cites	model	linked	legislation	335040	3	246318	\N	lb/law/2008-11-11/44	\N	number and date	قانون الاجراءات الضريـبـية رقم 44 تاريخ 11/11/2008 وتعديلاته	claude:sonnet
 370165	law/335698/art/1 اصدار	\N	cites	model	unresolved	legislation	335698	1 اصدار	\N	\N	lb/decree/2025-09-05/1105	\N	several texts with that number	الـمرسوم رقم 1105 تاريخ 5 أيلول 2025	claude:sonnet
 370166	gazette/2002025034	law/2000196993	publishes	centre	linked	gazette	2002025034	\N	2000196993	\N	\N	\N	the gazette's contents	\N	\N
-370167	law/182618/art/28	law/182618/art/27	cites	model	linked	legislation	182618	28	182618	27	lb/decision/1935-01-30/16/art/27	\N	number and date	المادة 27 من القرار عدد 16 -ل.ر الصادر في 30 كانون الثاني سنة 1935	claude:sonnet
-370168	law/182618/art/28	law/182618/art/27	cites	model	linked	legislation	182618	28	182618	27	lb/decision/1935-01-30/16/art/27	\N	number and date	المنصوص عليها في المادة نفسها	claude:sonnet
 370171	law/274804	law/274937	repeals	centre	linked	legislation	274804	\N	274937	\N	\N	\N	the Centre's link	\N	\N
 370172	law/285246	law/274384	repeals	centre	linked	legislation	285246	\N	274384	\N	\N	\N	the Centre's link	\N	\N
 370173	law/287383	law/274346	repeals	centre	linked	legislation	287383	\N	274346	\N	\N	\N	the Centre's link	\N	\N
@@ -503,7 +501,10 @@
 370573	gazette/16946	law/335757	publishes	centre	linked	gazette	16946	\N	335757	\N	\N	\N	the gazette's contents	\N	\N
 370574	gazette/16946	law/335759	publishes	centre	linked	gazette	16946	\N	335759	\N	\N	\N	the gazette's contents	\N	\N
 370575	gazette/16949	law/336551	publishes	centre	linked	gazette	16949	\N	336551	\N	\N	\N	the gazette's contents	\N	\N
-370576	law/182618/art/28	law/182618	cites	model	linked	legislation	182618	28	182618	\N	lb/decision/1935-01-30/16	الباب الثاني	number and date	للباب الثاني من القرار رقم 16 ل.ر الصادر في 30 كانون الثاني سنة 1935	claude:sonnet
 370579	law/335564	law/271538	repeals	centre	linked	legislation	335564	\N	271538	\N	\N	\N	the Centre's link	\N	\N
-370580	law/182618/art/28	law/182618/art/4	cites	model	linked	legislation	182618	28	182618	4	lb/decision/1935-01-30/16/art/4	الفقرة 3 من دفتر الشروط الملحق	number and date	المادة 4 الفقرة 3 من دفتر الشروط الملحق بالقرار رقم 16 ل.ر الصادر في 30 كانون الثاني 1935	claude:sonnet
-370581	law/329374/art/1	law/244369	insert	model	linked	legislation	329374	1	244369	\N	lb/law/1994-08-01/367	فصل جديد الى الباب الأول	number and date	يعدّل قانون مزاولة مهنة الصيدلة (رقم 367 تاريخ 1/8/1994) بإضافة فصل جديد الى الباب الأول منه	claude:sonnet
+370582	law/182618/art/28	law/182618/art/27	cites	model	linked	legislation	182618	28	182618	27	lb/decision/self/16/art/27	\N	this text	المادة 27 من القرار عدد 16- ل.ر الصادر في 30 كانون الثاني سنة 1935	claude:sonnet
+370583	law/182618/art/28	law/182618/art/27	cites	model	linked	legislation	182618	28	182618	27	lb/decision/self/16/art/27	\N	this text	المنصوص عليها في المادة نفسها	claude:sonnet
+370584	law/182618/art/28	law/182618/art/4	cites	model	linked	legislation	182618	28	182618	4	lb/decision/self/16/art/4	الفقرة 3	this text	المادة 4 الفقرة 3 من دفتر الشروط الملحق بالقرار رقم 16 ل.ر الصادر في 30 كانون الثاني 1935	claude:sonnet
+370585	law/182618/art/28	law/182618	cites	model	linked	legislation	182618	28	182618	\N	lb/decision/self/16	الباب الثاني	this text	للباب الثاني من القرار رقم 16 ل.ر الصادر في 30 كانون الثاني سنة 1935	claude:sonnet
+370586	law/329374/art/1	law/329374	cites	model	linked	legislation	329374	1	329374	\N	lb/law/self/اقتراح-القانون-المتعلق-بالصيدله-السريريه	\N	this text	اقتراح القانون الـمتعلق بالصيدلة السريرية	claude:sonnet
+370587	law/329374/art/1	law/329374	cites	model	linked	legislation	329374	1	329374	\N	lb/law/self	\N	this text	بهذا القانون	claude:sonnet
